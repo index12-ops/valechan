@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>La minion</title>
+<link rel="preload" as="image" href="gif/alastor-inicio.gif">
+<link rel="stylesheet" href="minioncss.css">
+
+<style>
+:root {
+    --red: #9d2436;
+    --glow: #a52a3d;
+    --neon: #ff3d7f;
+    --neon-glow: rgba(255, 61, 127, 0.45);
+    --cyan: #2de2e6;
+    --gold: #d9ae70;
+    --dark: #10090d;
+    --card: #1d1118;
+    --text: #f5e9e9;
+    --muted: #cbb9bc;
+}
+
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+    background: var(--dark);
+    color: var(--text);
+    font-family: Georgia, serif;
+    overflow-x: hidden;
+}
+
+.hero {
+    position: relative;
+    min-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 30px;
+    background: transparent;
+}
+
+.small-title {
+    color: var(--gold);
+    letter-spacing: 5px;
+    font-size: 12px;
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    font-size: clamp(42px, 8vw, 85px);
+    color: #f1d5c9;
+    text-shadow: 0 0 25px var(--glow);
+}
+
+.subtitle {
+    margin-top: 18px;
+    color: #d9baba;
+    letter-spacing: 2px;
+}
+
+.age {
+    color: var(--gold);
+    font-size: 65px;
+    margin: 20px 0;
+    animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+    from { text-shadow: 0 0 5px var(--gold); }
+    to   { text-shadow: 0 0 25px var(--gold); }
+}
+
+.profile {
+    --profile-bg: url("imagenes/fondo-perfil.jpg");
+    --avatar-bg: #0f0f1a;
+
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    z-index: 5;
+    width: min(100%, 320px);
+    padding: 18px;
+    text-align: left;
+    font-family: "Courier New", Courier, monospace;
+    background:
+        linear-gradient(rgba(8, 5, 9, 0.82), rgba(8, 5, 9, 0.82)),
+        var(--profile-bg) center / cover no-repeat,
+        #0b070b;
+    border: 2px solid var(--neon);
+    border-radius: 10px;
+    box-shadow:
+        0 0 8px var(--neon-glow),
+        0 0 22px rgba(255, 61, 127, 0.18),
+        inset 0 0 10px rgba(255, 61, 127, 0.12);
+}
+
+.profile__top {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.profile__avatar {
+    width: 64px;
+    height: 64px;
+    flex-shrink: 0;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--avatar-bg);
+    border: 2px solid var(--cyan);
+    border-radius: 4px;
+    box-shadow: 0 0 8px rgba(45, 226, 230, 0.5);
+}
+
+.profile__avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.profile__avatar--empty img { display: none; }
+.profile__avatar--empty::after {
+    content: attr(data-initial);
+    color: var(--cyan);
+    font-size: 26px;
+    font-weight: bold;
+}
+
+.profile__name {
+    font-size: 20px;
+    font-weight: bold;
+    color: #fff;
+    text-shadow: 0 0 8px rgba(255, 255, 255, 0.3);
+    line-height: 1.2;
+}
+
+.profile__status {
+    margin-top: 6px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 12px;
+    color: #2ee06a;
+    animation: blink 2.4s ease-in-out infinite;
+}
+
+.profile__status::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #2ee06a;
+    box-shadow: 0 0 6px rgba(46, 224, 106, 0.8);
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50%      { opacity: 0.35; }
+}
+
+.profile__divider {
+    margin: 16px 0;
+    border: 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+.profile__field + .profile__field {
+    margin-top: 12px;
+}
+
+.profile__label {
+    display: block;
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #a3a3b0;
+}
+
+.profile__value {
+    margin-top: 3px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.profile__value--cyan   { color: #2de2e6; }
+.profile__value--red    { color: #ff2d55; }
+.profile__value--white  { color: #ffffff; }
+.profile__value--yellow { color: #ffe94d; }
+
+.block {
+    max-width: 1000px;
+    margin: auto;
+    padding: 85px 25px;
+    text-align: center;
+}
+
+.section-title {
+    color: var(--gold);
+    font-size: 30px;
+    margin-bottom: 15px;
+}
+
+.line {
+    width: 65px;
+    height: 2px;
+    background: var(--red);
+    margin: 20px auto 35px;
+}
+
+.message {
+    background: var(--card);
+    border: 1px solid #55232e;
+    padding: 35px;
+    margin-top: 30px;
+    border-radius: 5px;
+    text-align: left;
+    line-height: 1.9;
+    color: #dfcdd0;
+}
+
+.message h3 {
+    color: var(--gold);
+    margin-bottom: 20px;
+}
+
+.message p + p { margin-top: 1em; }
+
+.floating {
+    position: fixed;
+    bottom: -30px;
+    color: var(--gold);
+    pointer-events: none;
+    z-index: 10;
+    animation: floatUp 6s linear forwards;
+}
+
+@keyframes floatUp {
+    0%   { transform: translateY(0) rotate(0deg); opacity: 0; }
+    15%  { opacity: .8; }
+    100% { transform: translateY(-110vh) rotate(180deg); opacity: 0; }
+}
+
+@media (max-width: 1400px) {
+    .profile {
+        position: relative;
+        top: auto;
+        right: auto;
+        margin-bottom: 35px;
+    }
+}
+
+@media (max-width: 650px) {
+    .block { padding: 60px 20px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .age, .profile__status { animation: none; }
+    .floating { display: none; }
+}
+</style>
+
+<noscript>
+<style>
+    .preloader { display: none; }
+    body.is-loading { overflow: auto; }
+</style>
+</noscript>
+</head>
+
+<body class="is-loading">
+
+<div class="preloader" id="preloader" role="status" aria-label="Cargando"></div>
+
+<section class="banner" aria-label="Banner">
+    <img class="banner__text" src="gif/banner.gif" alt="Happy Birthday">
+    <p class="banner__title">VALENTINA</p>
+</section>
+
+<header class="hero">
+
+    <aside class="profile" aria-label="Perfil">
+        <div class="profile__top">
+            <div class="profile__avatar">
+                <img src="gif/perfil.gif" alt="Foto de perfil">
+            </div>
+            <div>
+                <p class="profile__name">VALENTINA / LA NUB</p>
+                <p class="profile__status">En línea</p>
+            </div>
+        </div>
+
+        <hr class="profile__divider">
+
+        <div class="profile__field">
+            <span class="profile__label">Rango:</span>
+            <p class="profile__value profile__value--cyan">Nub</p>
+        </div>
+
+        <div class="profile__field">
+            <span class="profile__label">Nivel:</span>
+            <p class="profile__value profile__value--red">Lv. 16</p>
+        </div>
+
+        <div class="profile__field">
+            <span class="profile__label">Habilidad:</span>
+            <p class="profile__value profile__value--white">Hacernos reir a todos con sus nubdades</p>
+        </div>
+
+        <div class="profile__field">
+            <span class="profile__label">Logro:</span>
+            <p class="profile__value profile__value--yellow">Ser mi mejor amiga</p>
+        </div>
+    </aside>
+    <div class="textbox">
+    <h2 class="textbox__title">Título</h2>
+    <p>Hola mamu, es tu cumpleaños y estoy muy feliz de que sigas conmigo, no sabes como agradezco a Dios por darme una amistad como la tuya, literalmente eres la unica persona que vio todas mis versiones y sin filtro.
+        Eres una persona demasiado especial para mi y realmente no sabes que tan especial eres, me viste en mis inicios de la secundaria y ahora estas viendo una faceta mia en donde estoy acabando la secundaria y 
+        entrando a una nueva etapa de la vida, gracias, en serio, por quedarte conmigo, nunca crei tener una amiga tan especial como tu, no quiero perderte nunca en mi vida, no importa si no me hablas por meses o años,
+        siempre tendras un amigo esperando por ti, siempre tendras un hombro virtual en quien puedas confiar, porque para estoy yo, para apoyarte, para ayudarte ¿y sabes por que? porque eres mi mejor amiga y si me lo preguntan,
+        si, volveria a aquel dia, a aquel juego, a aquella hora en la que te conoci, una y otra vez, recordar ese momento es unico para mi, fue el inicio de una amistad que amaria hasta el dia de hoy, ademas, si, un dia 
+        me tomare la libertad de viajar a otra ciudad solamente para concoer en persona a una nub la cual cuando nos conocimos solo hablabamos ingles, pero, fuera de broma mammu, espero nunca perderte, no sabes lo mucho que
+        me importas, quizas no sepa decir las palabras correctas en el momento indicado, pero siempre tendre tiempo para escuchar o leer tus problemas, no te olvidesq ue te quiero demasiado, eres una persona maravillosa y nunca
+        cambies eso, solo sigue viva para poder irnos a vivir juntos fuera de peru oh si. mamu, este regalo fue hecho por mi y por thomas, no tuve tiempo de hacerte algo correcto asi que thomas me ayudo en parte con esto,
+        espero que te guste mucho este regalo de parte mio y de thomas y si alguien esta leyendo esto (y no es valentina) ¡VALORALA MUCHO!, no sabes a la gran persona que tienes contigo, aunque aveces sea un poco nub, en el fondo
+        y en el exterior es una excelente persona, feliz cumpleaños mamu, te quiere, tu papu.
+    </p>
+</div>
+
+</header>
+
+<main>
+
+    <section class="block">
+        <h2 class="section-title">Unas palabras</h2>
+        <div class="line"></div>
+
+        <article class="message">
+            <h3>De mi parte ♡</h3>
+
+            <p>
+                Quería aprovechar este día para agradecerte por ser mi amiga
+                y por todos los momentos que compartimos.
+            </p>
+            <p>
+                Gracias por las risas, las charlas y por estar ahí. De verdad
+                valoro mucho haberte conocido y poder contar con tu amistad.
+            </p>
+            <p>
+                Espero que hoy la pases hermoso, que disfrutes muchísimo tus 16
+                y que este nuevo año te traiga un montón de cosas buenas.
+            </p>
+            <p>
+                No cambies esa forma de ser que te hace única.
+                Te deseo lo mejor, de corazón.
+            </p>
+            <p>¡Feliz cumpleaños!</p>
+        </article>
+    </section>
+
+</main>
+
+<script>
+const preloader = document.getElementById("preloader");
+const minTime   = new Promise(resolve => setTimeout(resolve, 2000));
+const pageReady = new Promise(resolve => window.addEventListener("load", resolve));
+
+Promise.all([minTime, pageReady]).then(() => {
+    preloader.classList.add("is-hidden");
+    document.body.classList.remove("is-loading");
+});
+
+function spawnParticle(symbol, size, duration) {
+    const particle = document.createElement("div");
+    particle.className = "floating";
+    particle.textContent = symbol;
+    particle.style.left = Math.random() * 100 + "vw";
+    if (size) particle.style.fontSize = size + "px";
+    particle.style.animationDuration = duration + "s";
+    document.body.appendChild(particle);
+    particle.addEventListener("animationend", () => particle.remove());
+}
+
+setInterval(() => {
+    if (!document.hidden && Math.random() > 0.5) {
+        spawnParticle("✦", null, 6);
+    }
+}, 2500);
+
+const avatar      = document.querySelector(".profile__avatar");
+const avatarImg   = avatar.querySelector("img");
+const profileName = document.querySelector(".profile__name");
+
+function showInitial() {
+    avatar.dataset.initial = profileName.textContent.trim().charAt(0).toUpperCase();
+    avatar.classList.add("profile__avatar--empty");
+}
+
+avatarImg.addEventListener("error", showInitial);
+if (avatarImg.complete && avatarImg.naturalWidth === 0) showInitial();
+</script>
+
+</body>
+</html>

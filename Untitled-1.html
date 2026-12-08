@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <link rel="icon" type="image/jpeg" href="gif/foto apgina.jpg">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>La minion</title>
+<link rel="preload" as="image" href="gif/alastor inicio1.gif">
+<link rel="stylesheet" href="minioncss.css">
+
+<style>
+:root {
+    --red: #9d2436;
+    --glow: #a52a3d;
+    --neon: #ff3d7f;
+    --neon-glow: rgba(255, 61, 127, 0.45);
+    --cyan: #2de2e6;
+    --gold: #d9ae70;
+    --dark: #10090d;
+    --card: #1d1118;
+    --text: #f5e9e9;
+    --muted: #cbb9bc;
+}
+
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+    background: var(--dark);
+    color: var(--text);
+    font-family: Georgia, serif;
+    overflow-x: hidden;
+}
+
+.hero {
+    position: relative;
+    min-height: 90vh;
+    width: min(100% - 40px, 1450px);
+    margin: 30px auto 0;
+    display: grid;
+    grid-template-columns: 220px minmax(300px, 1fr) 320px;
+    gap: 28px;
+    align-items: start;
+    padding: 10px 0 40px;
+    background: transparent;
+}
+
+.side-media-left {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.right-column {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    width: 100%;
+}
+
+.side-media-right {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.media-slot {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    border-radius: 12px;
+    overflow: hidden;
+    background: rgba(16, 9, 13, 0.65);
+    border: 1px solid rgba(45, 226, 230, 0.45);
+    box-shadow: 0 0 14px rgba(45, 226, 230, 0.15);
+}
+
+.media-slot img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.profile {
+    --profile-bg: url("imagenes/fondo-perfil.jpg");
+    --avatar-bg: #0f0f1a;
+
+    position: relative;
+    width: 100%;
+    padding: 18px;
+    text-align: left;
+    font-family: "Courier New", Courier, monospace;
+    background:
+        linear-gradient(rgba(8, 5, 9, 0.82), rgba(8, 5, 9, 0.82)),
+        var(--profile-bg) center / cover no-repeat,
+        #0b070b;
+    border: 2px solid var(--neon);
+    border-radius: 10px;
+    box-shadow:
+        0 0 8px var(--neon-glow),
+        0 0 22px rgba(255, 61, 127, 0.18),
+        inset 0 0 10px rgba(255, 61, 127, 0.12);
+}
+
+.profile__top {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.profile__avatar {
+    width: 64px;
+    height: 64px;
+    flex-shrink: 0;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--avatar-bg);
+    border: 2px solid var(--cyan);
+    border-radius: 4px;
+    box-shadow: 0 0 8px rgba(45, 226, 230, 0.5);
+}
+
+.profile__avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.profile__avatar--empty img { display: none; }
+.profile__avatar--empty::after {
+    content: attr(data-initial);
+    color: var(--cyan);
+    font-size: 26px;
+    font-weight: bold;
+}
+
+.profile__name {
+    font-size: 20px;
+    font-weight: bold;
+    color: #fff;
+    text-shadow: 0 0 8px rgba(255, 255, 255, 0.3);
+    line-height: 1.2;
+}
+
+.profile__status {
+    margin-top: 6px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 12px;
+    color: #2ee06a;
+    animation: blink 2.4s ease-in-out infinite;
+}
+
+.profile__status::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #2ee06a;
+    box-shadow: 0 0 6px rgba(46, 224, 106, 0.8);
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50%      { opacity: 0.35; }
+}
+
+.profile__divider {
+    margin: 16px 0;
+    border: 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+.profile__field + .profile__field {
+    margin-top: 12px;
+}
+
+.profile__label {
+    display: block;
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #a3a3b0;
+}
+
+.profile__value {
+    margin-top: 3px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.profile__value--cyan   { color: #2de2e6; }
+.profile__value--red    { color: #ff2d55; }
+.profile__value--white  { color: #ffffff; }
+.profile__value--yellow { color: #ffe94d; }
+
+.block {
+    max-width: 1000px;
+    margin: auto;
+    padding: 70px 25px;
+    text-align: center;
+}
+
+.section-title {
+    color: var(--gold);
+    font-size: 30px;
+    margin-bottom: 15px;
+}
+
+.line {
+    width: 65px;
+    height: 2px;
+    background: var(--red);
+    margin: 20px auto 35px;
+}
+
+.message {
+    background: var(--card);
+    border: 1px solid #55232e;
+    padding: 35px;
+    margin-top: 30px;
+    border-radius: 5px;
+    text-align: left;
+    line-height: 1.9;
+    color: #dfcdd0;
+}
+
+.message h3 {
+    color: var(--gold);
+    margin-bottom: 20px;
+}
+
+.message p + p { margin-top: 1em; }
+
+.extras-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+    margin-top: 45px;
+    align-items: stretch;
+}
+
+.extra-box {
+    aspect-ratio: 1 / 1;
+    background: rgba(16, 9, 13, 0.78);
+    border: 1px solid rgba(180, 77, 255, 0.45);
+    border-radius: 14px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 0 18px rgba(180, 77, 255, 0.15);
+}
+
+.extra-box__header {
+    padding: 10px 14px;
+    font-family: "Courier New", Courier, monospace;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--cyan);
+    background: rgba(8, 5, 9, 0.9);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.world-map-frame {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    flex: 1;
+    background: #aad3df;
+}
+
+.minigame-area {
+    position: relative;
+    flex: 1;
+    width: 100%;
+    background: radial-gradient(circle at center, #1e1224 0%, #0b070d 100%);
+    overflow: hidden;
+    user-select: none;
+}
+
+.minigame-target {
+    position: absolute;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #ffe94d 0%, #ff3d7f 85%);
+    border: 2px solid #fff;
+    box-shadow: 0 0 14px var(--neon);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    cursor: pointer;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.minigame-hint {
+    position: absolute;
+    bottom: 10px;
+    left: 0;
+    right: 0;
+    text-align: center;
+    font-family: "Courier New", Courier, monospace;
+    font-size: 12px;
+    color: var(--muted);
+    pointer-events: none;
+}
+
+.forbidden-wrap {
+    margin-top: 55px;
+    text-align: center;
+}
+
+.forbidden-link {
+    display: inline-block;
+    padding: 14px 28px;
+    font-family: "Courier New", Courier, monospace;
+    font-size: 15px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #ff2d55;
+    background: rgba(20, 6, 12, 0.85);
+    border: 2px solid #ff2d55;
+    border-radius: 8px;
+    box-shadow: 0 0 14px rgba(255, 45, 85, 0.45);
+    transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.forbidden-link:hover {
+    background: #ff2d55;
+    color: #fff;
+    transform: scale(1.05);
+    box-shadow: 0 0 24px rgba(255, 45, 85, 0.85);
+}
+
+.floating {
+    position: fixed;
+    bottom: -30px;
+    color: var(--gold);
+    pointer-events: none;
+    z-index: 10;
+    animation: floatUp 6s linear forwards;
+}
+
+@keyframes floatUp {
+    0%   { transform: translateY(0) rotate(0deg); opacity: 0; }
+    15%  { opacity: .8; }
+    100% { transform: translateY(-110vh) rotate(180deg); opacity: 0; }
+}
+
+@media (max-width: 1100px) {
+    .hero {
+        grid-template-columns: 1fr;
+        justify-items: center;
+    }
+
+    .side-media-left {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        width: min(100%, 560px);
+    }
+
+    .right-column {
+        max-width: 560px;
+    }
+
+    .side-media-right {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 720px) {
+    .extras-grid {
+        grid-template-columns: 1fr;
+    }
+    .block { padding: 60px 20px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .profile__status { animation: none; }
+    .floating { display: none; }
+}
+</style>
+
+<noscript>
+<style>
+    .preloader { display: none; }
+    body.is-loading { overflow: auto; }
+</style>
+</noscript>
+</head>
+
+<body class="is-loading">
+
+<div class="preloader" id="preloader" aria-hidden="true"></div>
+
+<section class="banner" aria-label="Banner">
+    <img class="banner__text" src="gif/banner.gif" alt="Happy Birthday">
+    <p class="banner__title">VALENTINA</p>
+</section>
+
+<header class="hero">
+
+    <div class="side-media-left">
+        <div class="media-slot">
+            <img src="gif/gif1.gif" alt="Imagen izquierda 1">
+        </div>
+        <div class="media-slot">
+            <img src="gif/gif2.gif" alt="Imagen izquierda 2">
+        </div>
+        <div class="media-slot">
+            <img src="gif/gif3.gif" alt="Imagen izquierda 3">
+        </div>
+    </div>
+
+    <div class="textbox">
+        <p>Hola mamu, es tu cumpleaños y estoy muy feliz de que sigas conmigo, no sabes como agradezco a Dios por darme una amistad como la tuya, literalmente eres la unica persona que vio todas mis versiones y sin filtro.
+            Eres una persona demasiado especial para mi y realmente no sabes que tan especial eres, me viste en mis inicios de la secundaria y ahora estas viendo una faceta mia en donde estoy acabando la secundaria y 
+            entrando a una nueva etapa de la vida, gracias, en serio, por quedarte conmigo, nunca crei tener una amiga tan especial como tu, no quiero perderte nunca en mi vida, no importa si no me hablas por meses o años,
+            siempre tendras un amigo esperando por ti, siempre tendras un hombro virtual en quien puedas confiar, porque para estoy yo, para apoyarte, para ayudarte ¿y sabes por que? porque eres mi mejor amiga y si me lo preguntan,
+            si, volveria a aquel dia, a aquel juego, a aquella hora en la que te conoci, una y otra vez, recordar ese momento es unico para mi, fue el inicio de una amistad que amaria hasta el dia de hoy, ademas, si, un dia 
+            me tomare la libertad de viajar a otra ciudad solamente para concoer en persona a una nub la cual cuando nos conocimos solo hablabamos ingles, pero, fuera de broma mammu, espero nunca perderte, no sabes lo mucho que
+            me importas, quizas no sepa decir las palabras correctas en el momento indicado, pero siempre tendre tiempo para escuchar o leer tus problemas, no te olvidesq ue te quiero demasiado, eres una persona maravillosa y nunca
+            cambies eso, solo sigue viva para poder irnos a vivir juntos fuera de peru oh si. mamu, este regalo fue hecho por mi y por thomas, no tuve tiempo de hacerte algo correcto asi que thomas me ayudo en parte con esto,
+            espero que te guste mucho este regalo de parte mio y de thomas y si alguien esta leyendo esto (y no es valentina) ¡VALORALA MUCHO!, no sabes a la gran persona que tienes contigo, aunque aveces sea un poco nub, en el fondo
+            y en el exterior es una excelente persona, feliz cumpleaños mamu, te quiere, tu papu.
+        </p>
+    </div>
+
+    <div class="right-column">
+        <aside class="profile" aria-label="Perfil">
+            <div class="profile__top">
+                <div class="profile__avatar">
+                    <img src="gif/perfil.gif" alt="Foto de perfil">
+                </div>
+                <div>
+                    <p class="profile__name">VALENTINA / LA NUB</p>
+                    <p class="profile__status">En línea</p>
+                </div>
+            </div>
+
+            <hr class="profile__divider">
+
+            <div class="profile__field">
+                <span class="profile__label">Rango:</span>
+                <p class="profile__value profile__value--cyan">Nub</p>
+            </div>
+
+            <div class="profile__field">
+                <span class="profile__label">Nivel:</span>
+                <p class="profile__value profile__value--red">Lv. 16</p>
+            </div>
+
+            <div class="profile__field">
+                <span class="profile__label">Habilidad:</span>
+                <p class="profile__value profile__value--white">Hacernos reir a todos con sus nubdades</p>
+            </div>
+
+            <div class="profile__field">
+                <span class="profile__label">Logro:</span>
+                <p class="profile__value profile__value--yellow">Ser mi mejor amiga</p>
+            </div>
+        </aside>
+
+        <div class="side-media-right">
+            <div class="media-slot">
+                <img src="gif/gif4.gif" alt="Imagen derecha 1">
+            </div>
+            <div class="media-slot">
+                <img src="gif/gif5.gif" alt="Imagen derecha 2">
+            </div>
+        </div>
+    </div>
+
+</header>
+
+<div class="gif-box">
+  <img src="https://i.pinimg.com/originals/21/8f/17/218f17a8bb4c331e249ece1b02b27efa.gif" alt="">
+</div>
+
+<main>
+
+    <section class="block">
+        <h2 class="section-title">Unas palabras</h2>
+        <div class="line"></div>
+
+        <article class="message">
+            <h3>De mi parte ♡</h3>
+
+            <p>
+                Quería aprovechar este día para agradecerte por ser mi amiga
+                y por todos los momentos que compartimos.
+            </p>
+            <p>
+                Gracias por las risas, las charlas y por estar ahí. De verdad
+                valoro mucho haberte conocido y poder contar con tu amistad.
+            </p>
+            <p>
+                Espero que hoy la pases hermoso, que disfrutes muchísimo tus 16
+                y que este nuevo año te traiga un montón de cosas buenas.
+            </p>
+            <p>
+                No cambies esa forma de ser que te hace única.
+                Te deseo lo mejor, de corazón.
+            </p>
+            <p>¡Feliz cumpleaños!</p>
+        </article>
+
+        <div class="extras-grid">
+            <div class="extra-box">
+                <div class="extra-box__header">
+                    <span>Mapa del mundo</span>
+                    <span>🌍</span>
+                </div>
+                <iframe
+                    class="world-map-frame"
+                    title="Mapa del mundo"
+                    loading="lazy"
+                    src="https://www.openstreetmap.org/export/embed.html?bbox=-180%2C-65%2C180%2C80&amp;layer=mapnik">
+                </iframe>
+            </div>
+
+            <div class="extra-box">
+                <div class="extra-box__header">
+                    <span>Minijuego: Esquiva el puntero</span>
+                    <span>Puntos: <strong id="game-score">0</strong></span>
+                </div>
+                <div class="minigame-area" id="minigame-area">
+                    <button type="button" class="minigame-target" id="minigame-target" aria-label="Atrapar bola">✦</button>
+                    <span class="minigame-hint">Se mueve cuando acercas el puntero</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="forbidden-wrap">
+            <a href="https://geektyper.com/async/" class="forbidden-link">prohibido, no presionar</a>
+        </div>
+    </section>
+
+</main>
+
+<script>
+const preloader = document.getElementById("preloader");
+setTimeout(() => {
+    preloader.classList.add("is-hidden");
+    document.body.classList.remove("is-loading");
+}, 3000);
+
+function spawnParticle(symbol, size, duration) {
+    const particle = document.createElement("div");
+    particle.className = "floating";
+    particle.textContent = symbol;
+    particle.style.left = Math.random() * 100 + "vw";
+    if (size) particle.style.fontSize = size + "px";
+    particle.style.animationDuration = duration + "s";
+    document.body.appendChild(particle);
+    particle.addEventListener("animationend", () => particle.remove());
+}
+
+setInterval(() => {
+    if (!document.hidden && Math.random() > 0.5) {
+        spawnParticle("✦", null, 6);
+    }
+}, 2500);
+
+const avatar      = document.querySelector(".profile__avatar");
+const avatarImg   = avatar.querySelector("img");
+const profileName = document.querySelector(".profile__name");
+
+function showInitial() {
+    avatar.dataset.initial = profileName.textContent.trim().charAt(0).toUpperCase();
+    avatar.classList.add("profile__avatar--empty");
+}
+
+avatarImg.addEventListener("error", showInitial);
+if (avatarImg.complete && avatarImg.naturalWidth === 0) showInitial();
+
+const gameArea   = document.getElementById("minigame-area");
+const gameTarget = document.getElementById("minigame-target");
+const gameScore  = document.getElementById("game-score");
+let score = 0;
+let ballX = 0;
+let ballY = 0;
+let initializedBall = false;
+
+function placeBall(x, y) {
+    const maxX = gameArea.clientWidth - gameTarget.offsetWidth - 10;
+    const maxY = gameArea.clientHeight - gameTarget.offsetHeight - 28;
+    ballX = Math.max(8, Math.min(maxX, x));
+    ballY = Math.max(8, Math.min(maxY, y));
+    gameTarget.style.left = ballX + "px";
+    gameTarget.style.top  = ballY + "px";
+    gameTarget.style.transform = "none";
+}
+
+function initBallPosition() {
+    if (!initializedBall) {
+        placeBall(
+            (gameArea.clientWidth - gameTarget.offsetWidth) / 2,
+            (gameArea.clientHeight - gameTarget.offsetHeight) / 2
+        );
+        initializedBall = true;
+    }
+}
+
+window.addEventListener("load", initBallPosition);
+
+gameArea.addEventListener("mousemove", (e) => {
+    initBallPosition();
+    const rect = gameArea.getBoundingClientRect();
+    const pointerX = e.clientX - rect.left;
+    const pointerY = e.clientY - rect.top;
+
+    const centerX = ballX + gameTarget.offsetWidth / 2;
+    const centerY = ballY + gameTarget.offsetHeight / 2;
+
+    const dx = centerX - pointerX;
+    const dy = centerY - pointerY;
+    const dist = Math.hypot(dx, dy);
+
+    const triggerRadius = 95;
+    if (dist < triggerRadius && dist > 0.1) {
+        const step = 42;
+        const nextX = ballX + (dx / dist) * step;
+        const nextY = ballY + (dy / dist) * step;
+
+        const maxX = gameArea.clientWidth - gameTarget.offsetWidth - 10;
+        const maxY = gameArea.clientHeight - gameTarget.offsetHeight - 28;
+
+        if (nextX <= 8 || nextX >= maxX || nextY <= 8 || nextY >= maxY) {
+            placeBall(
+                Math.random() * maxX,
+                Math.random() * maxY
+            );
+        } else {
+            placeBall(nextX, nextY);
+        }
+    }
+});
+
+gameTarget.addEventListener("click", () => {
+    score++;
+    gameScore.textContent = score;
+    const maxX = gameArea.clientWidth - gameTarget.offsetWidth - 10;
+    const maxY = gameArea.clientHeight - gameTarget.offsetHeight - 28;
+    placeBall(Math.random() * maxX, Math.random() * maxY);
+});
+</script>
+
+
+<img src="https://64.media.tumblr.com/6f4975d816542ff797fe0c5007cc5771/896d381279ceacf1-db/s250x400/e9a75a2a726cfdd035d58e5ffb4ebcd2c0a8e5b4.gifv"/>
+
+<img src="https://64.media.tumblr.com/13283e9b362bf01dbe3bc902fc4659a1/17b5a3ebbe43326b-8c/s250x400/e129fb9cb3d10a9e50689f08ea7a39d0d2099898.gifv"/>
+
+<img src="https://blinkies.cafe/b/display/0074-pan.gif"/>
+
+<img src="https://64.media.tumblr.com/c545970eb65fb7298bfc2216e0266f95/23276b1c0187ca32-2a/s250x400/307da7958910a6706d8276d5207dc57625a5b9d2.gifv"/>
+<img src="https://external-media.spacehey.net/media/szbPEXWtWQZmBlmcWLFnZcIjx1X3roAjc0gXbhx3LN2M=/https://media.everskies.com/yVHOHpgdyLSlzsTy0LDw.gif"/> 
+
+<img src="https://i10.glitter-graphics.org/pub/413/413550mzcdwrgq8r.gif" width="150" height="20"/> 
+
+<img src="https://i3.glitter-graphics.org/pub/1438/1438653rlcc3g20gg.gif" width="150" height="20"/> 
+
+<img src="https://i4.glitter-graphics.org/pub/239/239034vw8wo4ixho.jpg" width="150" height="20"/> 
+
+<img src="https://i10.glitter-graphics.org/pub/159/159512e7ei94gdrx.gif" width="150" height="20"/> 
+
+<img src="https://i1.glitter-graphics.org/pub/634/634671mwx2vo6bcd.gif" width="150" height="20"/> 
+
+<img src="https://i4.glitter-graphics.org/pub/1442/1442524aemf6bn2q9.gif" width="150" height="20"/> 
+
+<img src="https://i9.glitter-graphics.org/pub/223/223969h2pb74023g.gif" width="150" height="20"/> 
+
+<img src="https://i10.glitter-graphics.org/pub/165/165410jydhe00is1.gif" width="150" height="20"/> 
+
+<img src="https://graphic.neocities.org/180793o6w0geqbip.gif"/> 
+
+<img src="https://graphic.neocities.org/strawberries.gif"/> 
+
+<img src="https://graphic.neocities.org/gsEN8g.gif"/> 
+
+<img src="https://gifcity.carrd.co/assets/images/gallery23/1646719d.gif?v=5bf8fcf7" width="150" height="25"/>  
+
+<img src="https://i3.glitter-graphics.org/pub/1438/1438653rlcc3g20gg.gif" width="150" height="25"/> 
+
+<img src="https://gifcity.carrd.co/assets/images/gallery22/8c3f4072.gif?v=5bf8fcf7" width="150" height="25"/> 
+
+<img src="https://gifcity.carrd.co/assets/images/gallery23/d6d45d61.gif?v=5bf8fcf7" width="150" height="25"/> 
+
+<img src="https://gifcity.carrd.co/assets/images/gallery23/b4ddecc8.gif?v=5bf8fcf7" width="150" height="25"/> 
+
+<img src="https://gifcity.carrd.co/assets/images/gallery24/60882148.gif?v=5bf8fcf7" width="150" height="25"/> 
+
+<img src="https://gifcity.carrd.co/assets/images/gallery25/8267e659.gif?v=5bf8fcf7" width="150" height="25"/> 
+
+<img src="https://64.media.tumblr.com/b5f9bbdcb746376e04c7bd7c8c0365b0/981333427bdfe991-1f/s250x400/de1bc364153289132aadd9074445efbbe883ad03.gifv" width="150" height="25"/> 
+
+<img src="https://sukiyaki.city/blinkies/back.gif" width="150" height="25"/> 
+
+<img src="https://mikejima.crd.co/assets/images/gallery09/5d06a4c4.gif?v=03449813" width="150" height="25"/> 
+
+<img src="https://plasticdino.neocities.org/blinkie/hello_kitty.gif" width="150" height="25"/> 
+
+<img src="https://plasticdino.neocities.org/blinkie/blinkie47.gif" width="150" height="25"/> 
+
+<img src="https://64.media.tumblr.com/1ffb9f85d9437c4d5e9329980edd54ec/285f0f09cf3a9daa-fd/s250x400/b26cf61c0195d9594c667c5dd7b99eaba07d146a.gifv" width="150" height="25"/> 
+
+<img src="https://64.media.tumblr.com/2b5e7fbf15147287432df0ddf56def1a/3e577acf25d91de7-11/s250x400/2198465e07ec2264347d85389d0a3f75278eff49.gifv" width="150" height="25"/> 
+
+<img src="https://64.media.tumblr.com/2267eac7c34b68c5bb3129b4b1dfd97a/b4667e2348648118-75/s250x400/19572671658f15cafc0f8aca3e77e839e34f98e0.gifv" width="150" height="25"/> 
+
+<img src="https://mikejima.crd.co/assets/images/gallery09/671600fc.gif?v=03449813" width="150" height="25"/> 
+
+<img src="https://64.media.tumblr.com/8183642f0f07e295e74220c3e08b9183/ac1016c18ba3517e-2a/s250x400/9ef5d0b7e596b4d787c4738037733e04e838dde5.gifv" width="150" height="25"/> 
+
+<img src="https://plasticdino.neocities.org/blinkie/sickandtired.gif" width="150" height="25"/> 
+
+<img src="https://pixelsafari.neocities.org/blinkies/media/screwyouguys.gif"/>
+
+<img src="https://pixelsafari.neocities.org/blinkies/media/kenny.gif"/>
+
+<img src="https://pixelsafari.neocities.org/blinkies/media/southparkkenny.gif"/>
+
+<img src="https://pixelsafari.neocities.org/blinkies/media/sanrio1.png"/>
+
+<img src="https://pixelsafari.neocities.org/blinkies/web/manytabs.gif"/>
+
+<img src="https://pixelsafari.neocities.org/blinkies/2003.gif"/>
+
+<img src="https://pixelsafari.neocities.org/blinkies/rainbowscene.gif"/>
+
+<img src="https://pixelsafari.neocities.org/blinkies/stargazer2.gif"/>
+
+<img src="https://blinkies.cafe/b/display/0178-mikuwink2.gif"/>
+
+<img src="https://blinkies.cafe/b/display/0066-orangekitty.gif"/>
+
+<img src="https://blinkies.cafe/b/display/0011-frog.gif"/>
+
+<img src="https://blinkies.cafe/b/display/0004-peachy.gif"/>
+
+<img src="https://i2.glitter-graphics.org/pub/211/211442lg20recj1j.gif"/>
+
+<img src="https://i1.glitter-graphics.org/pub/536/536771xyezxhy3qt.gif"/>
+
+<img src="https://i10.glitter-graphics.org/pub/1081/1081290egtrwlgawy.gif"/>
+
+<img src="https://i6.glitter-graphics.org/pub/1101/1101256d18s8hveb9.gif"/>
+
+<img src="https://i5.glitter-graphics.org/pub/1054/1054775w5fyuftjx5.gif"/>
+
+<img src="https://i2.glitter-graphics.org/pub/32/32992d7o3rismpj.gif"/>
+
+<img src="https://i9.glitter-graphics.org/pub/368/368369jsdlchgoda.gif"/>
+
+<img src="https://i8.glitter-graphics.org/pub/363/363148zhrnrgk5y8.gif"/>
+
+<img src="https://i8.glitter-graphics.org/pub/1608/1608188zabmdwl4g2.gif"/>
+
+<img src="https://y2k.neocities.org/blinkiez/675921oxvo6ahqac.gif"/>
+
+<img src="https://y2k.neocities.org/blinkiez/clowns.gif"/>
+
+<img src="https://y2k.neocities.org/blinkiez/tumblr_p011es475W1w5gvx6o2_250.gif"/>
+
+<img src="https://y2k.neocities.org/blinkiez/tumblr_p1yz3hCS6m1weku4wo6_250.gif"/>
+
+<img src="https://y2k.neocities.org/blinkiez/tumblr_static_79sv0fpp9q80woos8kooc4w4k.gif"/>
+
+<img src="https://y2k.neocities.org/blinkiez/tumblr_static_i0s86edegz4sgckc4os0gg4k.gif"/>
+
+<img src="https://y2k.neocities.org/blinkiez/tumblr_static_ahsjc3xv91s8sooc4og0oc08w.gif"/>
+
+<img src="https://y2k.neocities.org/blinkiez/newbatch/AjITdPP.gif"/>
+
+<img src="https://y2k.neocities.org/blinkiez/newbatch/6.gif"/>
+
+<img src="https://y2k.neocities.org/blinkiez/newbatch/Blinkie_136__site_.gif"/>
+
+<img src="https://y2k.neocities.org/blinkiez/newbatch/Blinkie_175__site_.gif"/>
+
+<img src="https://y2k.neocities.org/blinkiez/newbatch/froggy.gif"/>
+
+<img src="https://y2k.neocities.org/blinkiez/newbatch/gamer.gif"/>
+
+<img src="https://y2k.neocities.org/blinkiez/newbatch/misswinter.gif"/>
+
+<img src="https://y2k.neocities.org/blinkiez/newbatch/peace.gif"/>
+
+<img src="https://i4.glitter-graphics.org/pub/538/538224vqrv72d0m9.gif"/>
+
+<img src="https://i9.glitter-graphics.org/pub/757/757619llar7z28bc.gif"/>
+
+<img src="https://i7.glitter-graphics.org/pub/601/601457kaj3vgk8ff.gif"/>
+
+<img src="https://i5.glitter-graphics.org/pub/660/660995k65ubroq4i.gif"/>
+
+<img src="https://i6.glitter-graphics.org/pub/471/471276o0npvdpofj.gif"/>
+
+<img src="https://i6.glitter-graphics.org/pub/471/471346df7lfatg7n.gif"/>
+
+<img src="https://pixelsafari.neocities.org/blinkies/web/glitch2.gif"/>
+
+<img src="https://pixelsafari.neocities.org/blinkies/web/utau.gif"/>
+
+<img src="https://pixelsafari.neocities.org/blinkies/web/pirate.gif"/>
+
+<img src="https://pixelsafari.neocities.org/blinkies/web/badwebsite.gif"/>
+
+<img src="https://pixelsafari.neocities.org/blinkies/web/pdf.gif"/>
+
+<img src="https://pixelsafari.neocities.org/blinkies/sleep.gif"/>
+
+<img src="https://pixelsafari.neocities.org/blinkies/sleepy.gif"/>
+
+<img src="https://pixelsafari.neocities.org/blinkies/sleepyhead.gif"/>
+
+<img src="https://pixelsafari.neocities.org/blinkies/stargazer.gif"/>
+
+<img src="https://pixelsafari.neocities.org/blinkies/stardust.gif"/>
+
+<img src="https://pixelsafari.neocities.org/blinkies/dablinkie.gif"/>
+
+<img src="https://pixelsafari.neocities.org/blinkies/comfortfoods.gif"/>
+
+<img src="https://pixelsafari.neocities.org/blinkies/animal/catsprites.gif"/>
+
+<img src="https://pixelsafari.neocities.org/blinkies/animal/snakelover.gif"/>
+
+<img src="https://blinkies.cafe/b/display/0104-redsnowflake.gif"/>
+
+<img src="https://64.media.tumblr.com/96e875bd0f1881c9737a4d6c029e1b38/b4f54c7f92bc9f3b-b3/s250x400/d1e330ba4027cae2cae9128bf1208a95f5338429.gifv"/>
+
+<img src="https://64.media.tumblr.com/ea30e31402e73ca60f346705502136a1/68e393feeeee9c91-1f/s250x400/946cf5dc5acc970b738174197f7f591a1d57a670.gifv"/>
+
+<img src="https://64.media.tumblr.com/ed3cb0c560a6884583150ccf849ca2e6/68e393feeeee9c91-b5/s250x400/968e9eab7c0bc611e2a05e652c126cc19af7de3d.gifv"/>
+
+<img src="https://64.media.tumblr.com/d31fde8a5377156832faddf0f6f446a8/c45750dc5f8c4ec4-17/s250x400/8fe1273b24d319906c3b20a06e01d215b0f9a89e.gifv"/>
+
+<img src="https://64.media.tumblr.com/4a81fbef684f9df4c9b914e52507a7bf/318df3254c0b1f18-1f/s250x400/c01bde58c36b43b6e19c1575d4cf61d989cff8c7.gifv"/>
+
+<img src="https://64.media.tumblr.com/e4e8bfd114d6907b14f5a218a422f711/26998d8fe8ec50d6-37/s250x400/52ab8ba9979ee4609c365388a403c212345bbb87.gifv"/>
+
+<img src="https://64.media.tumblr.com/e75377a8c245721be886378a5b21afef/6d5e4cdfb37f179c-a3/s250x400/37ed1fb354c7f2e17fed917f9e0357f4e3812501.gifv"/>
+
+<img src="https://64.media.tumblr.com/d1dd93052c3ccdd0b84c140a5d58acff/881896968d11e00f-7c/s250x400/34de3cc7bcb042b08bd1f46cad64b45896c9ee4c.gifv"/>
+
+<img src="https://64.media.tumblr.com/dfa7134894c2a3f2d47752885ec78258/46553f7b16d5ae16-bf/s250x400/b495aa6692bde6859d26bb2243ffb1c03dc6017c.gifv"/>
+
+<img src="https://64.media.tumblr.com/6955b2c745784cc38eaf49d3ff52ac04/46553f7b16d5ae16-9b/s250x400/459e71e4d753f55a9bc1129d390cf3d217b9097b.gifv"/>
+
+<img src="https://64.media.tumblr.com/a4e1f92fcfdc89dd482b3f57ac251bd3/e307992e94ba0919-04/s250x400/46d9942692d73a7634b9d94fa50e9159e2b44ff5.gifv"/>
+
+<img src="https://64.media.tumblr.com/795949a3d3bd65cc56637a33b9f85ba9/e307992e94ba0919-9c/s250x400/2f382119648e7b123f52b04b63615d3d11d473c5.gifv"/>
+
+<img src="https://64.media.tumblr.com/a4c3da90eea114683a222fde78c4f2c7/6f1804d74e3a3f2b-71/s250x400/03e3a01a62c8396ce7565546512958bea4c27009.gifv"/>
+
+<img src="https://64.media.tumblr.com/d43bb9517e80c48940b8875b1c571cff/78c75168f9ef587b-e1/s250x400/8db544005d6baeba3fd225f1d8cf4371a179a5aa.gifv"/>
+
+<img src="https://64.media.tumblr.com/d3bca231824edc75973e6944f5f0d0ff/09842110f83ad4c7-c5/s250x400/53b35d617dd9c90c229afa9d1f83db13d172554a.gif"/>
+
+<img src="https://64.media.tumblr.com/02ed29d7a0148ae33d747620701e7a8d/f5d2593daad70f7b-69/s250x400/b9829ff44addec09b2931e75db7ab0d5146b962b.gifv"/>
+
+<img src="https://64.media.tumblr.com/77328dc77956ff166a00706e6a1977c7/595388eea690eb46-f2/s250x400/cf14b7d4d643fedf5659883b311812ed21b5e1a5.gifv"/>
+
+<img src="https://64.media.tumblr.com/43960fd0f0215d9a75c69f86701d9bfd/084cf11f7c1314b3-f7/s250x400/6f0eeb528cb16b24bdb5c3c1dcdda4cb09550f50.gifv"/>
+
+<img src="https://64.media.tumblr.com/69e70df89606c27ef7037295a60e7e6d/084cf11f7c1314b3-f3/s250x400/93b39b3a2e00be289cc5747a1744cdfb83a0a95e.gifv"/>
+
+<img src="https://64.media.tumblr.com/465097f001a899eab4c40875a1b2bed5/844bee26d0cecbe9-56/s250x400/390868b88aec37352365cebdcf12368bb7726742.gifv"/>
+
+<img src="https://64.media.tumblr.com/76096588caf3ff5f46b989eedbe0ccae/a582d0bce239c605-e5/s250x400/a5709d927cfd1c9177188d66b7b606acd51d5b0c.gifv"/>
+
+<img src="https://64.media.tumblr.com/d8a975128babd5a9a2a90d1e60178381/c66e0c8a71fadc9c-3a/s250x400/2f98192b3bd7d33053072fec1562c08b7725dbe9.gifv"/>
+
+<img src="https://64.media.tumblr.com/5ec6453eb5369eeab47a3c968efb87e0/73e52a7d2e02184a-3f/s250x400/b8369783df7d129c834ae8a304b2d69c900b1dfc.gifv"/>
+
+<img src="https://64.media.tumblr.com/a5f396806d3d170e6024fef4c8ea801a/2bbf19df7387ebbc-26/s250x400/2d09f303ceb406907c6dfa93eae75cf3c7e64c7e.gifv"/>
+
+<img src="https://64.media.tumblr.com/ab126ce29a2051572093b93276aa2b52/8f9a90f6f949b8ed-9a/s250x400/1bb5ebe516ab5a3ab3ac33a2a716747b54992404.gifv"/>
+
+<img src="https://64.media.tumblr.com/405119772e7abcf2c84e6a1c0c2977f9/5c9a454889a32e5f-ae/s250x400/14fc3ce9b58defd283c772fec0719b11383c693b.gifv"/>
+
+<img src="https://64.media.tumblr.com/8642e1ce2a9b928602f46af18a8542b6/8126fef90b38b569-70/s250x400/d801016b481a4c127982f3eaf84bc38f1f4826f8.gifv"/>
+
+<img src="https://64.media.tumblr.com/70999b21b9ab13f718e7a652e56bf1ce/4e0b1134d88fa81d-51/s250x400/71c29b48bb4dc99f01588fb663a733903155e42e.gifv"/>
+
+<img src="https://64.media.tumblr.com/fc2d953dbc752eb7e4ed5ec5acc7246e/1117178d4dccd549-36/s250x400/f931f8d63f0c0df2e363a4c6bdfcb5f709af3820.gifv"/>
+
+<img src="https://64.media.tumblr.com/4f1672f101225e392b9467b2051e6b7d/bb124aa919dd247c-e7/s250x400/b0133e03d6fe92def401e04819f258e58d75db04.gifv"/>
+
+<img src="https://64.media.tumblr.com/67e4d9ca3636b64bb21e231078e32c10/bb124aa919dd247c-03/s250x400/793d5eea6f321c6318b07f5eee36ed19f4cbd2d8.gifv"/>
+
+<img src="https://64.media.tumblr.com/b399b308630e261afdd0f489134618b4/0c467a53555948f8-4a/s250x400/f24ece03242a9c2e4924b734454ae5e7daf76589.gifv"/>
+
+<img src="https://64.media.tumblr.com/f9e08918dd6c5a2003647f806274b47c/64107bd354cd4629-78/s250x400/e3b6ee522d3ed4eebfe23ea59b09b54254cceab6.gifv"/>
+
+<img src="https://64.media.tumblr.com/89fec9dc589fa1b66c65dc90b6d487ab/64107bd354cd4629-68/s250x400/e718ab4d1d04ec831d7411afdca6f85a19d68407.gifv"/>
+
+<img src="https://64.media.tumblr.com/d02ef33dc179eeb4b87b1d46bda5abf8/908e1e5ba0a56e71-2f/s250x400/ff5dcb543400ae0abacc5ebf9bd9f809cf7608ce.gifv"/>
+
+<img src="https://64.media.tumblr.com/f4fee8449eca40e8d2afb7c66db17179/24bffa3988c7e873-83/s250x400/c0a5f30f76c73b714f01905c96aeba955f114056.gifv"/>
+
+<img src="https://64.media.tumblr.com/bb2d62b5a7fd17e5fc05d7404d175fdc/a97f405e0d629f00-f8/s250x400/28e0ca244fedf53e728b1c92bca9c471eab69eac.gifv"/>
+
+<img src="https://64.media.tumblr.com/2de02c8dd2127b30cb4001ca6ced111b/335e81390f7a0df8-44/s250x400/f9bef36e60c475e1fd36a68d557cc99ce69a12e7.gifv"/>
+
+</body>
+</html>
